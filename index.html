@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Aniket Raj - Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial; }
+body { background: #f2f2f2; color: #222; text-align: center; transition: 0.3s; }
+body.dark { background: #111; color: white; }
+body.dark .card { background: #222; color: white; box-shadow: none; }
+body.dark input { background: #333; color: white; border: 1px solid #555; }
+body.dark .todo-box, body.dark .form-box, body.dark .calc-box, body.dark .pass-box, body.dark .quiz-box, body.dark .rps-box, body.dark .age-box, body.dark .bmi-box { background: #222; box-shadow: none; }
+body.dark .todo-item { background: #333; color: white; }
+
+.navbar { background: #222; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+.navbar a { color: white; text-decoration: none; margin-left: 15px; font-size: 14px; }
+
+.hero { padding: 40px 20px; }
+.hero img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 5px solid orange; }
+.hero h1 { margin-top: 15px; font-size: 32px; }
+.hero p { margin: 10px 0 20px; color: #666; }
+body.dark .hero p { color: #ccc; }
+.btn { padding: 12px 25px; border: none; border-radius: 25px; cursor: pointer; font-weight: bold; margin: 5px; }
+.btn-orange { background: orange; color: white; }
+.btn-dark { background: #222; color: white; border: 1px solid #555; }
+
+.section { padding: 20px; }
+.cards { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 15px; }
+.card { background: white; padding: 20px; width: 220px; border-radius: 15px; box-shadow: 0 0 10px #ccc; }
+.card h3 { margin-bottom: 8px; }
+.card p { font-size: 14px; color: #666; }
+body.dark .card p { color: #ccc; }
+.card a { display: inline-block; margin-top: 10px; color: orange; font-weight: bold; text-decoration: none; font-size: 13px; }
+
+.form-box { max-width: 400px; margin: 15px auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 0 10px #ccc; }
+input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 10px; border: 1px solid #ccc; outline: none; font-size: 14px; }
+input:focus { border: 1px solid orange; }
+
+.todo-box { max-width: 400px; margin: 15px auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 0 10px #ccc; text-align: left; }
+.todo-row { display: flex; gap: 10px; }
+.todo-row input { flex: 1; }
+.todo-row button { padding: 12px 18px; border: none; border-radius: 10px; background: orange; color: white; font-weight: bold; cursor: pointer; }
+.todo-item { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 10px 12px; border-radius: 10px; margin-top: 10px; font-size: 15px; cursor: pointer; }
+.todo-item.done { text-decoration: line-through; color: gray; opacity: 0.6; }
+.todo-item span.del { color: red; font-weight: bold; font-size: 18px; padding-left: 10px; }
+
+.calc-box { max-width: 320px; margin: 15px auto; background: white; padding: 20px; border-radius: 20px; box-shadow: 0 0 10px #ccc; }
+#calcDisplay { width: 100%; padding: 15px; font-size: 22px; font-weight: bold; text-align: right; border-radius: 12px; border: 1px solid #ddd; background: #f9f9f9; margin-bottom: 12px; }
+body.dark #calcDisplay { background: #333; color: white; }
+.calc-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.calc-btns button { padding: 15px 0; font-size: 18px; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; background: #eee; }
+.calc-btns button.orange { background: orange; color: white; }
+.calc-btns button:active { transform: scale(0.95); }
+
+.pass-box { max-width: 400px; margin: 15px auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 0 10px #ccc; }
+#passResult { width: 100%; padding: 14px; font-size: 18px; font-weight: bold; text-align: center; border-radius: 10px; border: 2px dashed orange; background: #fff7e6; margin: 10px 0; letter-spacing: 1px; }
+body.dark #passResult { background: #333; color: #ffcc66; }
+.pass-row { display: flex; gap: 10px; }
+.pass-row button { flex: 1; padding: 13px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 15px; }
+.pass-row button.gen { background: orange; color: white; }
+.pass-row button.copy { background: #222; color: white; }
+.strength { margin-top: 10px; font-size: 13px; color: gray; }
+
+.quiz-box { max-width: 450px; margin: 15px auto; background: white; padding: 22px; border-radius: 18px; box-shadow: 0 0 10px #ccc; text-align: left; }
+#quizQ { font-size: 18px; font-weight: bold; margin: 12px 0; }
+.quiz-opt { display: block; width: 100%; padding: 13px; margin: 8px 0; border: 2px solid #eee; background: #f9f9f9; border-radius: 12px; cursor: pointer; font-size: 15px; text-align: left; }
+.quiz-opt:hover { border-color: orange; background: #fff7e6; }
+.quiz-opt.correct { background: #d4edda; border-color: green; color: #155724; }
+.quiz-opt.wrong { background: #f8d7da; border-color: red; color: #721c24; }
+#quizScore { font-weight: bold; color: orange; }
+#quizResult { font-size: 18px; font-weight: bold; margin-top: 10px; line-height: 1.5; }
+
+.rps-box { max-width: 450px; margin: 15px auto; background: white; padding: 22px; border-radius: 18px; box-shadow: 0 0 10px #ccc; }
+.rps-score { display: flex; justify-content: center; gap: 20px; margin: 10px 0; }
+.rps-score div { background: #f9f9f9; padding: 12px 18px; border-radius: 12px; font-weight: bold; }
+body.dark .rps-score div { background: #333; }
+.rps-score div span { color: orange; font-size: 20px; }
+.rps-btns { display: flex; justify-content: center; gap: 12px; margin: 15px 0; flex-wrap: wrap; }
+.rps-btns button { font-size: 45px; padding: 15px 18px; border: 2px solid #eee; background: #f9f9f9; border-radius: 18px; cursor: pointer; }
+.rps-btns button:hover { border-color: orange; transform: scale(1.1); }
+.rps-btns button:active { transform: scale(0.95); }
+#rpsResult { font-size: 18px; font-weight: bold; margin: 12px 0; min-height: 55px; line-height: 1.4; }
+#rpsChoice { font-size: 40px; margin: 5px 0; }
+
+.age-box { max-width: 400px; margin: 15px auto; background: white; padding: 22px; border-radius: 18px; box-shadow: 0 0 10px #ccc; }
+.age-result { display: flex; justify-content: center; gap: 12px; margin: 15px 0; flex-wrap: wrap; }
+.age-result div { background: #fff7e6; border: 2px solid orange; padding: 12px 15px; border-radius: 12px; min-width: 85px; }
+body.dark .age-result div { background: #333; }
+.age-result div b { display: block; font-size: 26px; color: orange; }
+.age-result div span { font-size: 13px; color: #666; }
+body.dark .age-result div span { color: #ccc; }
+#ageDetail { font-size: 14px; color: #666; line-height: 1.5; margin-top: 8px; }
+body.dark #ageDetail { color: #ccc; }
+
+/* BMI CALCULATOR - DAY 15 NEW */
+.bmi-box { max-width: 400px; margin: 15px auto; background: white; padding: 22px; border-radius: 18px; box-shadow: 0 0 10px #ccc; }
+#bmiValue { font-size: 42px; font-weight: bold; color: orange; margin: 10px 0 5px; }
+#bmiCategory { font-size: 19px; font-weight: bold; margin-bottom: 8px; }
+#bmiTip { font-size: 14px; color: #666; line-height: 1.5; }
+body.dark #bmiTip { color: #ccc; }
+.bmi-bar { height: 14px; background: #eee; border-radius: 20px; margin: 15px 0 5px; overflow: hidden; display: flex; }
+.bmi-bar div { height: 100%; }
+.bmi-labels { display: flex; justify-content: space-between; font-size: 11px; color: #888; margin-bottom: 10px; }
+#bmiMarker { font-size: 20px; text-align: left; transition: 0.5s; margin-top: -5px; }
+
+.footer { background: #222; color: white; padding: 15px; margin-top: 20px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <b>ANIKET RAJ</b>
+  <div>
+    <a href="#">Home</a>
+    <a href="#">Skills</a>
+    <a href="#">Projects</a>
+    <a href="#">Contact</a>
+  </div>
+</div>
+
+<div class="hero">
+  <img src="aniket.jpg.jpg" alt="Aniket ki photo">
+  <h1>Aniket Raj</h1>
+  <p>Main coding seekh raha hu | Day 15 Complete ✅</p>
+  <button class="btn btn-orange" onclick="alert('Thanks! Mujhe follow karne ke liye')">Follow Karo</button>
+  <button class="btn btn-dark" onclick="document.body.classList.toggle('dark')">Dark Mode 🌙</button>
+</div>
+
+<div class="section">
+  <h2>Meri Skills</h2>
+  <div class="cards">
+    <div class="card"><h3>HTML</h3><p>Website ka structure banata hu.</p></div>
+    <div class="card"><h3>CSS</h3><p>Website ko sundar banata hu.</p></div>
+    <div class="card"><h3>JavaScript</h3><p>Games, Calculator, BMI chalata hu.</p></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>My Projects</h2>
+  <div class="cards">
+    <div class="card"><h3>💻 Portfolio Website</h3><p>Meri pehli website, HTML CSS se banayi.</p><a href="#">View Project →</a></div>
+    <div class="card"><h3>💪 BMI Calculator</h3><p>Neeche try karo, Fit ho ya nahi pata karo!</p><a href="#">Try Below ↓</a></div>
+    <div class="card"><h3>🎂 Age Calculator</h3><p>Neeche try karo, apni age pata karo!</p><a href="#">Try Below ↓</a></div>
+    <div class="card"><h3>✊ Rock Paper Scissors</h3><p>Neeche try karo, Computer se khelo!</p><a href="#">Try Below ↓</a></div>
+    <div class="card"><h3>🎯 Quiz Game</h3><p>Neeche try karo, score batayega!</p><a href="#">Try Below ↓</a></div>
+    <div class="card"><h3>🧮 Calculator</h3><p>Neeche try karo, sach me hisaab karega!</p><a href="#">Try Below ↓</a></div>
+    <div class="card"><h3>🔐 Password Generator</h3><p>Neeche try karo, strong password banayega!</p><a href="#">Try Below ↓</a></div>
+    <div class="card"><h3>📝 To-Do List</h3><p>Neeche try karo, sach me kaam karta hai!</p><a href="#">Try Below ↓</a></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>💪 BMI Calculator - Day 15</h2>
+  <p style="margin-top:8px; font-size:14px; color:#666;">Weight aur Height dalo, pata chalega Fit ho ya nahi!</p>
+  <div class="bmi-box">
+    <label style="font-size:14px; font-weight:bold; display:block; text-align:left;">Weight (kg me):</label>
+    <input type="number" id="bmiWeight" placeholder="Ex - 55">
+    <label style="font-size:14px; font-weight:bold; display:block; text-align:left;">Height (cm me):</label>
+    <input type="number" id="bmiHeight" placeholder="Ex - 170">
+    <button class="btn btn-orange" style="width:100%; margin-top:5px;" onclick="calcBMI()">Mera BMI Batao 💪</button>
+    <div id="bmiOutput" style="display:none;">
+      <p id="bmiValue">0</p>
+      <p id="bmiCategory"></p>
+      <div class="bmi-bar">
+        <div style="width:30%; background:#3498db;"></div>
+        <div style="width:30%; background:#2ecc71;"></div>
+        <div style="width:25%; background:#f1c40f;"></div>
+        <div style="width:15%; background:#e74c3c;"></div>
+      </div>
+      <div class="bmi-labels"><span>Patla</span><span>Fit ✅</span><span>Mota</span><span>Bahut Mota</span></div>
+      <p id="bmiTip"></p>
+    </div>
+    <p id="bmiEmpty" style="margin-top:10px; font-size:14px; color:#888;">Weight aur Height dal ke button dabao...</p>
+  </div>
+</div>
+
+<div class="section">
+  <h2>🎂 Age Calculator</h2>
+  <div class="age-box">
+    <label style="font-size:14px; font-weight:bold;">Apni Date of Birth Chuno:</label>
+    <input type="date" id="dobInput">
+    <button class="btn btn-orange" style="width:100%; margin-top:5px;" onclick="calcAge()">Meri Age Batao 🎂</button>
+    <div class="age-result" id="ageBoxes" style="display:none;">
+      <div><b id="ageYears">0</b><span>Saal</span></div>
+      <div><b id="ageMonths">0</b><span>Mahine</span></div>
+      <div><b id="ageDays">0</b><span>Din</span></div>
+    </div>
+    <p id="ageDetail">Date chuno aur button dabao...</p>
+  </div>
+</div>
+
+<div class="section">
+  <h2>✊ Rock Paper Scissors</h2>
+  <div class="rps-box">
+    <div class="rps-score">
+      <div>Tu: <span id="userScore">0</span></div>
+      <div>Draw: <span id="drawScore">0</span></div>
+      <div>Computer: <span id="compScore">0</span></div>
+    </div>
+    <p id="rpsChoice">👇 Apna chuno 👇</p>
+    <div class="rps-btns">
+      <button onclick="playRPS('rock')" title="Rock">✊</button>
+      <button onclick="playRPS('paper')" title="Paper">✋</button>
+      <button onclick="playRPS('scissors')" title="Scissors">✌️</button>
+    </div>
+    <p id="rpsResult">Khelo bhai! Ek button dabao.</p>
+    <button class="btn btn-dark" onclick="resetRPS()">Reset Score 🔄</button>
+  </div>
+</div>
+
+<div class="section">
+  <h2>🎯 Quiz Game</h2>
+  <div class="quiz-box">
+    <p>Score: <span id="quizScore">0 / 5</span> &nbsp; | &nbsp; Sawal: <span id="quizCount">1 / 5</span></p>
+    <p id="quizQ">Quiz shuru karne ke liye Start dabao!</p>
+    <div id="quizOptions"></div>
+    <p id="quizResult"></p>
+    <button class="btn btn-orange" style="width:100%; margin-top:10px;" id="quizBtn" onclick="startQuiz()">Start Quiz ▶️</button>
+  </div>
+</div>
+
+<div class="section">
+  <h2>🔐 Password Generator</h2>
+  <div class="pass-box">
+    <label style="font-size:14px; font-weight:bold;">Password Length:</label>
+    <input type="number" id="passLength" value="12" min="4" max="30">
+    <input type="text" id="passResult" readonly placeholder="Yahan password aayega...">
+    <div class="pass-row">
+      <button class="gen" onclick="generatePass()">Generate 🔐</button>
+      <button class="copy" onclick="copyPass()">Copy 📋</button>
+    </div>
+    <p id="passStrength" class="strength">Generate dabao...</p>
+  </div>
+</div>
+
+<div class="section">
+  <h2>🧮 My Calculator</h2>
+  <div class="calc-box">
+    <input type="text" id="calcDisplay" placeholder="0">
+    <div class="calc-btns">
+      <button onclick="clearCalc()" class="orange">C</button>
+      <button onclick="press('(')">(</button>
+      <button onclick="press(')')">)</button>
+      <button onclick="press('/')" class="orange">÷</button>
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button onclick="press('*')" class="orange">×</button>
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button onclick="press('-')" class="orange">-</button>
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button onclick="press('+')" class="orange">+</button>
+      <button onclick="press('0')">0</button>
+      <button onclick="press('.')">.</button>
+      <button onclick="backCalc()">⌫</button>
+      <button onclick="doCalc()" class="orange">=</button>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>📝 My To-Do List</h2>
+  <div class="todo-box">
+    <div class="todo-row">
+      <input type="text" id="taskInput" placeholder="Aaj kya karna hai? Ex - Coding practice">
+      <button onclick="addTask()">Add</button>
+    </div>
+    <div id="taskList"></div>
+    <p id="taskCount" style="margin-top:12px; font-size:13px; color:gray; text-align:center;">Abhi koi kaam nahi hai</p>
+  </div>
+</div>
+
+<div class="section">
+  <h2>About Me</h2>
+  <p style="margin-top:10px;">Hi, main Aniket Raj hu. Maine ye website khud banayi hai.<br>Abhi main HTML, CSS, JavaScript seekh raha hu.</p>
+</div>
+
+<div class="section">
+  <h2>Contact Me</h2>
+  <div class="form-box">
+    <input type="text" id="name" placeholder="Tera Naam">
+    <input type="text" id="msg" placeholder="Message likh...">
+    <button class="btn btn-orange" style="width:100%" onclick="sendMsg()">Send Message</button>
+    <p id="result" style="margin-top:10px; font-size:14px; color:green; font-weight:bold;"></p>
+  </div>
+</div>
+
+<div class="footer">
+  Made by Aniket Raj ❤️ | Day 15 Portfolio
+</div>
+
+<script>
+function sendMsg(){
+  var n = document.getElementById("name").value;
+  var m = document.getElementById("msg").value;
+  if(n == "" || m == ""){
+    alert("Bhai pehle Naam aur Message to bhar de!");
+  } else {
+    document.getElementById("result").innerHTML = "Thanks " + n + "! Tera message mil gaya ✅";
+    document.getElementById("name").value = "";
+    document.getElementById("msg").value = "";
+  }
+}
+function addTask(){
+  var input = document.getElementById("taskInput");
+  var text = input.value;
+  if(text == ""){
+    alert("Pehle kaam to likh bhai!");
+    return;
+  }
+  var list = document.getElementById("taskList");
+  var div = document.createElement("div");
+  div.className = "todo-item";
+  div.innerHTML = "<span onclick='this.parentElement.classList.toggle(\"done\")'>" + text + "</span><span class='del' onclick='this.parentElement.remove(); updateCount()'>✖️</span>";
+  list.appendChild(div);
+  input.value = "";
+  updateCount();
+}
+function updateCount(){
+  var count = document.querySelectorAll(".todo-item").length;
+  if(count == 0){
+    document.getElementById("taskCount").innerHTML = "Abhi koi kaam nahi hai";
+  } else {
+    document.getElementById("taskCount").innerHTML = "Total Kaam: " + count;
+  }
+}
+function press(v){
+  var d = document.getElementById("calcDisplay");
+  d.value = d.value + v;
+}
+function clearCalc(){
+  document.getElementById("calcDisplay").value = "";
+}
+function backCalc(){
+  var d = document.getElementById("calcDisplay");
+  d.value = d.value.slice(0, -1);
+}
+function doCalc(){
+  var d = document.getElementById("calcDisplay");
+  if(d.value == ""){
+    alert("Pehle kuch likh to bhai!");
+    return;
+  }
+  try{
+    d.value = eval(d.value);
+  } catch(e){
+    alert("Galat hisaab hai bhai!");
+    d.value = "";
+  }
+}
+function generatePass(){
+  var len = document.getElementById("passLength").value;
+  if(len < 4) len = 4;
+  if(len > 30) len = 30;
+  document.getElementById("passLength").value = len;
+  var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+  var pass = "";
+  for(var i=0; i<len; i++){
+    var randomIndex = Math.floor(Math.random() * chars.length);
+    pass += chars[randomIndex];
+  }
+  document.getElementById("passResult").value = pass;
+  if(len < 8){
+    document.getElementById("passStrength").innerHTML = "⚠️ Kamzor hai, 12 ya zyada rakho";
+  } else if(len < 12){
+    document.getElementById("passStrength").innerHTML = "👍 Thik hai, par 12+ best hai";
+  } else {
+    document.getElementById("passStrength").innerHTML = "🔥 Strong Password! Koi hack nahi kar payega";
+  }
+}
+function copyPass(){
+  var p = document.getElementById("passResult");
+  if(p.value == ""){
+    alert("Pehle Generate to dabao bhai!");
+    return;
+  }
+  p.select();
+  document.execCommand("copy");
+  alert("Password Copy ho gaya ✅ : " + p.value);
+}
+var questions = [
+  { q: "1. HTML ka full form kya hai?", opts: ["Hyper Text Markup Language", "High Tech Modern Language", "Hyperlink Text Mode", "Home Tool Markup Language"], ans: 0 },
+  { q: "2. Bihar ki Rajdhani kya hai?", opts: ["Gaya", "Patna", "Muzaffarpur", "Bhagalpur"], ans: 1 },
+  { q: "3. 15 + 15 = ?", opts: ["25", "35", "30", "20"], ans: 2 },
+  { q: "4. Website ko sundar kis se banate hai?", opts: ["HTML", "CSS", "Python", "C++"], ans: 1 },
+  { q: "5. India ka National Animal kaunsa hai?", opts: ["Sher", "Haathi", "Bengal Tiger", "Mor"], ans: 2 }
+];
+var currentQ = 0;
+var score = 0;
+var answered = false;
+function startQuiz(){
+  currentQ = 0;
+  score = 0;
+  document.getElementById("quizScore").innerHTML = "0 / 5";
+  document.getElementById("quizResult").innerHTML = "";
+  document.getElementById("quizBtn").innerHTML = "Next ▶️";
+  document.getElementById("quizBtn").style.display = "none";
+  showQuestion();
+}
+function showQuestion(){
+  answered = false;
+  var qObj = questions[currentQ];
+  document.getElementById("quizCount").innerHTML = (currentQ+1) + " / 5";
+  document.getElementById("quizQ").innerHTML = qObj.q;
+  var box = document.getElementById("quizOptions");
+  box.innerHTML = "";
+  for(var i=0; i<qObj.opts.length; i++){
+    var btn = document.createElement("button");
+    btn.className = "quiz-opt";
+    btn.innerHTML = qObj.opts[i];
+    btn.onclick = (function(idx){ return function(){ checkAnswer(idx, this); }; })(i);
+    box.appendChild(btn);
+  }
+}
+function checkAnswer(idx, btn){
+  if(answered) return;
+  answered = true;
+  var qObj = questions[currentQ];
+  var allBtns = document.querySelectorAll(".quiz-opt");
+  if(idx == qObj.ans){
+    btn.classList.add("correct");
+    score++;
+    document.getElementById("quizScore").innerHTML = score + " / 5";
+    document.getElementById("quizResult").innerHTML = "✅ Sahi Jawab! Shabash!";
+  } else {
+    btn.classList.add("wrong");
+    allBtns[qObj.ans].classList.add("correct");
+    document.getElementById("quizResult").innerHTML = "❌ Galat! Sahi jawab green wala tha.";
+  }
+  document.getElementById("quizBtn").style.display = "block";
+  if(currentQ == questions.length - 1){
+    document.getElementById("quizBtn").innerHTML = "Result Dekho 🏆";
+  } else {
+    document.getElementById("quizBtn").innerHTML = "Next Sawal ▶️";
+  }
+  document.getElementById("quizBtn").onclick = nextQuestion;
+}
+function nextQuestion(){
+  if(currentQ < questions.length - 1){
+    currentQ++;
+    document.getElementById("quizResult").innerHTML = "";
+    document.getElementById("quizBtn").style.display = "none";
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+function showResult(){
+  document.getElementById("quizOptions").innerHTML = "";
+  document.getElementById("quizQ").innerHTML = "Quiz Khatam! 🎉";
+  var msg = "";
+  if(score == 5) msg = "🏆 PERFECT! 5/5 - Tu to Topper hai!";
+  else if(score >= 3) msg = "👍 Badhiya! " + score + "/5 - Thoda aur practice kar.";
+  else msg = "😅 " + score + "/5 - Koi baat nahi, dobara try kar!";
+  document.getElementById("quizResult").innerHTML = msg + "<br>Tera Score: " + score + " / 5";
+  document.getElementById("quizBtn").innerHTML = "Dobara Khelo 🔄";
+  document.getElementById("quizBtn").onclick = startQuiz;
+  document.getElementById("quizBtn").style.display = "block";
+}
+var uScore = 0;
+var cScore = 0;
+var dScore = 0;
+function playRPS(userChoice){
+  var choices = ["rock", "paper", "scissors"];
+  var compChoice = choices[Math.floor(Math.random() * 3)];
+  var emoji = { rock: "✊", paper: "✋", scissors: "✌️" };
+  var names = { rock: "Rock", paper: "Paper", scissors: "Scissors" };
+  document.getElementById("rpsChoice").innerHTML = "Tu: " + emoji[userChoice] + " &nbsp; VS &nbsp; " + emoji[compChoice] + " :Computer";
+  var result = "";
+  if(userChoice == compChoice){
+    dScore++;
+    result = "🤝 Draw ho gaya! Dono same nikle.";
+  } else if(
+    (userChoice == "rock" && compChoice == "scissors") ||
+    (userChoice == "paper" && compChoice == "rock") ||
+    (userChoice == "scissors" && compChoice == "paper")
+  ){
+    uScore++;
+    result = "🎉 TU JEET GAYA! " + names[userChoice] + " ne " + names[compChoice] + " ko hara diya!";
+  } else {
+    cScore++;
+    result = "😅 Computer Jeet Gaya! " + names[compChoice] + " ne " + names[userChoice] + " ko hara diya. Dobara try kar!";
+  }
+  document.getElementById("userScore").innerHTML = uScore;
+  document.getElementById("compScore").innerHTML = cScore;
+  document.getElementById("drawScore").innerHTML = dScore;
+  document.getElementById("rpsResult").innerHTML = "Tu: " + names[userChoice] + " | Computer: " + names[compChoice] + "<br>" + result;
+}
+function resetRPS(){
+  uScore = 0; cScore = 0; dScore = 0;
+  document.getElementById("userScore").innerHTML = "0";
+  document.getElementById("compScore").innerHTML = "0";
+  document.getElementById("drawScore").innerHTML = "0";
+  document.getElementById("rpsResult").innerHTML = "Score Reset ho gaya! Phir se khelo.";
+  document.getElementById("rpsChoice").innerHTML = "👇 Apna chuno 👇";
+}
+function calcAge(){
+  var dobVal = document.getElementById("dobInput").value;
+  if(dobVal == ""){
+    alert("Pehle apni Date of Birth to chuno bhai!");
+    return;
+  }
+  var dob = new Date(dobVal);
+  var today = new Date();
+  if(dob > today){
+    alert("Arey! Tu abhi paida bhi nahi hua? Future ki date mat daal 😂");
+    return;
+  }
+  var years = today.getFullYear() - dob.getFullYear();
+  var months = today.getMonth() - dob.getMonth();
+  var days = today.getDate() - dob.getDate();
+  if(days < 0){
+    months--;
+    var lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+    days = days + lastMonth.getDate();
+  }
+  if(months < 0){
+    years--;
+    months = months + 12;
+  }
+  document.getElementById("ageBoxes").style.display = "flex";
+  document.getElementById("ageYears").innerHTML = years;
+  document.getElementById("ageMonths").innerHTML = months;
+  document.getElementById("ageDays").innerHTML = days;
+  var totalDays = Math.floor((today - dob) / (1000 * 60 * 60 * 24));
+  var nextBirthday = new Date(today.getFullYear(), dob.getMonth(), dob.getDate());
+  if(nextBirthday < today){
+    nextBirthday.setFullYear(today.getFullYear() + 1);
+  }
+  var daysLeft = Math.floor((nextBirthday - today) / (1000 * 60 * 60 * 24));
+  document.getElementById("ageDetail").innerHTML = "Tu <b>" + years + " saal, " + months + " mahine, " + days + " din</b> ka hai! 🎉<br>Tu ab tak <b>" + totalDays + " din</b> jee chuka hai.<br>Agla Birthday aane me <b>" + daysLeft + " din</b> bache hai! 🎂";
+}
+
+// BMI CALCULATOR - DAY 15
+function calcBMI(){
+  var w = document.getElementById("bmiWeight").value;
+  var h = document.getElementById("bmiHeight").value;
+  if(w == "" || h == ""){
+    alert("Bhai pehle Weight aur Height dono bhar de!");
+    return;
+  }
+  w = parseFloat(w);
+  h = parseFloat(h) / 100;
+  var bmi = w / (h * h);
+  bmi = bmi.toFixed(1);
+  document.getElementById("bmiOutput").style.display = "block";
+  document.getElementById("bmiEmpty").style.display = "none";
+  document.getElementById("bmiValue").innerHTML = "BMI: " + bmi;
+  var cat = "";
+  var tip = "";
+  var color = "";
+  if(bmi < 18.5){
+    cat = "😅 Tu Patla Hai!";
+    tip = "Thoda aur kha bhai! Dudh, anda, dal, roti zyada kha. Gym ja ke thoda weight badha.";
+    color = "#3498db";
+  } else if(bmi < 25){
+    cat = "✅ Tu Ekdum FIT Hai!";
+    tip = "Badhiya! Tu perfect hai. Aise hi khana kha aur roz thoda walk / exercise karte reh.";
+    color = "#2ecc71";
+  } else if(bmi < 30){
+    cat = "⚠️ Thoda Mota Hai!";
+    tip = "Thoda dhyan de bhai! Junk food kam kar, roz 30 min walk kar, pani zyada pee.";
+    color = "#f1c40f";
+  } else {
+    cat = "🚨 Bahut Zyada Mota Hai!";
+    tip = "Ab serious ho ja! Roz exercise kar, meetha aur tel wala khana kam kar, time pe so.";
+    color = "#e74c3c";
+  }
+  document.getElementById("bmiCategory").innerHTML = cat;
+  document.getElementById("bmiCategory").style.color = color;
+  document.getElementById("bmiValue").style.color = color;
+  document.getElementById("bmiTip").innerHTML = tip;
+}
+</script>
+
+</body>
+</html>
