@@ -14,7 +14,8 @@ body{font-family:Arial;background:#f2f2f2;margin:0;padding:0}
 .price{color:green;font-weight:bold}
 button{background:#111;color:white;border:none;padding:8px 12px;border-radius:20px;width:100%;margin-top:8px}
 button:active{background:green}
-#cartBtn{position:fixed;bottom:20px;right:20px;background:#ff6600;color:white;padding:12px 18px;border-radius:30px;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,0.3)}
+#cartBox{position:fixed;bottom:15px;left:15px;right:15px;background:white;padding:12px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.3);text-align:center}
+#orderBtn{background:#25D366;color:white;font-size:16px;padding:10px}
 </style>
 </head>
 <body>
@@ -23,18 +24,27 @@ button:active{background:green}
 <p>Patna ka sabse sasta store | Free Delivery</p>
 </div>
 <div class="products">
-<div class="card"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"><h3>White T-Shirt</h3><p class="price">Rs 499 <del>Rs 999</del></p><button onclick="addCart('T-Shirt')">Add to Cart</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"><h3>Red Shoes</h3><p class="price">Rs 1299 <del>Rs 2499</del></p><button onclick="addCart('Shoes')">Add to Cart</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"><h3>Smart Watch</h3><p class="price">Rs 1999 <del>Rs 3999</del></p><button onclick="addCart('Watch')">Add to Cart</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"><h3>Headphone</h3><p class="price">Rs 999 <del>Rs 1999</del></p><button onclick="addCart('Headphone')">Add to Cart</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400"><h3>Backpack</h3><p class="price">Rs 799 <del>Rs 1499</del></p><button onclick="addCart('Backpack')">Add to Cart</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400"><h3>Sunglasses</h3><p class="price">Rs 599 <del>Rs 1199</del></p><button onclick="addCart('Sunglasses')">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"><h3>White T-Shirt</h3><p class="price">Rs 499</p><button onclick="addCart('White T-Shirt',499)">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"><h3>Red Shoes</h3><p class="price">Rs 1299</p><button onclick="addCart('Red Shoes',1299)">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"><h3>Smart Watch</h3><p class="price">Rs 1999</p><button onclick="addCart('Smart Watch',1999)">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"><h3>Headphone</h3><p class="price">Rs 999</p><button onclick="addCart('Headphone',999)">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400"><h3>Backpack</h3><p class="price">Rs 799</p><button onclick="addCart('Backpack',799)">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400"><h3>Sunglasses</h3><p class="price">Rs 599</p><button onclick="addCart('Sunglasses',599)">Add to Cart</button></div>
 </div>
-<div id="cartBtn" onclick="showCart()">Cart: <span id="count">0</span></div>
+<div id="cartBox">
+<b>Cart: <span id="count">0</span> Items | Total Bill: Rs <span id="total">0</span></b>
+<br><br>
+<button id="orderBtn" onclick="orderNow()">WhatsApp pe Order Karein</button>
+</div>
 <script>
-let cart = 0;
-function addCart(item){cart++;document.getElementById('count').innerText = cart;alert(item + " Cart me add ho gaya!");}
-function showCart(){alert("Total Items in Cart: " + cart);}
+let cartItems=[]; let total=0;
+function addCart(name,price){cartItems.push(name); total+=price; document.getElementById('count').innerText=cartItems.length; document.getElementById('total').innerText=total; alert(name+" add ho gaya!");}
+function orderNow(){
+if(cartItems.length==0){alert("Pehle kuch Add to Cart karo!"); return;}
+let msg="Hello Aniket Store! Mujhe order karna hai:%0A%0A"+cartItems.join("%0A")+"%0A%0ATotal Bill: Rs "+total;
+window.open("https://wa.me/918804449118?text="+msg,"_blank");
+}
 </script>
 </body>
 </html>
+
