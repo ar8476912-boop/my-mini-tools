@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Aniket Store - Best Deals</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;background:#f2f2f2;margin:0;padding:0}
+.header{background:#111;color:white;padding:15px;text-align:center}
+.header h1{margin:0} .header p{color:#ffcc00}
+.products{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:15px}
+.card{background:white;width:160px;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.card img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+.card h3{margin:8px 0 2px;font-size:16px}
+.price{color:green;font-weight:bold}
+button{background:#111;color:white;border:none;padding:8px 12px;border-radius:20px;width:100%;margin-top:8px}
+button:active{background:green}
+#cartBtn{position:fixed;bottom:20px;right:20px;background:#ff6600;color:white;padding:12px 18px;border-radius:30px;font-weight:bold;box-shadow:0 4px 10px rgba(0,0,0,0.3)}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>ANIKET STORE</h1>
+<p>Patna ka sabse sasta store | Free Delivery</p>
+</div>
+<div class="products">
+<div class="card"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"><h3>White T-Shirt</h3><p class="price">Rs 499 <del>Rs 999</del></p><button onclick="addCart('T-Shirt')">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"><h3>Red Shoes</h3><p class="price">Rs 1299 <del>Rs 2499</del></p><button onclick="addCart('Shoes')">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"><h3>Smart Watch</h3><p class="price">Rs 1999 <del>Rs 3999</del></p><button onclick="addCart('Watch')">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"><h3>Headphone</h3><p class="price">Rs 999 <del>Rs 1999</del></p><button onclick="addCart('Headphone')">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400"><h3>Backpack</h3><p class="price">Rs 799 <del>Rs 1499</del></p><button onclick="addCart('Backpack')">Add to Cart</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400"><h3>Sunglasses</h3><p class="price">Rs 599 <del>Rs 1199</del></p><button onclick="addCart('Sunglasses')">Add to Cart</button></div>
+</div>
+<div id="cartBtn" onclick="showCart()">Cart: <span id="count">0</span></div>
+<script>
+let cart = 0;
+function addCart(item){cart++;document.getElementById('count').innerText = cart;alert(item + " Cart me add ho gaya!");}
+function showCart(){alert("Total Items in Cart: " + cart);}
+</script>
+</body>
+</html>
