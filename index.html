@@ -597,6 +597,31 @@ let percent = (got / total) * 100;
 document.getElementById("percentResult").innerHTML = "🎉 Tumhara Percentage: " + percent.toFixed(2) + "%";
 }
 </script>
+<div style="max-width:500px;margin:30px auto;padding:25px;background:white;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.15);text-align:center;font-family:Arial;">
+<h2>💰 EMI Calculator</h2>
+<p>Loan ki mahine ki kist nikalo</p>
+<input id="loanAmt" type="number" placeholder="Loan Kitna Hai, jaise 100000" style="width:90%;padding:12px;margin:8px;border-radius:10px;border:1px solid #ccc;">
+<input id="loanRate" type="number" placeholder="Byaj Kitna % Hai, jaise 10" style="width:90%;padding:12px;margin:8px;border-radius:10px;border:1px solid #ccc;">
+<input id="loanYears" type="number" placeholder="Kitne Saal Ke Liye, jaise 2" style="width:90%;padding:12px;margin:8px;border-radius:10px;border:1px solid #ccc;">
+<br>
+<button onclick="calcEMI()" style="background:#00b894;color:white;border:none;padding:12px 30px;border-radius:25px;font-size:16px;font-weight:bold;cursor:pointer;">EMI Nikalo</button>
+<h3 id="emiResult" style="color:#00b894;"></h3>
+</div>
+<script>
+function calcEMI(){
+let p = document.getElementById("loanAmt").value;
+let r = document.getElementById("loanRate").value;
+let y = document.getElementById("loanYears").value;
+if(p == "" || r == "" || y == ""){
+document.getElementById("emiResult").innerHTML = "⚠️ Pehle teeno number daalo bhai";
+return;
+}
+let monthlyRate = r / 12 / 100;
+let months = y * 12;
+let emi = p * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1);
+document.getElementById("emiResult").innerHTML = "🎉 Har Mahine Ki Kist: ₹" + emi.toFixed(0);
+}
+</script>
 
 </body>
 </html>
