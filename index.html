@@ -576,6 +576,27 @@ function calcBMI(){
   document.getElementById("bmiTip").innerHTML = tip;
 }
 </script>
+<div style="max-width:500px;margin:30px auto;padding:25px;background:white;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.15);text-align:center;font-family:Arial;">
+<h2>🎓 Percentage Calculator</h2>
+<p>Exam ke number daalo, percentage nikalo</p>
+<input id="totalMarks" type="number" placeholder="Total Number, jaise 500" style="width:90%;padding:12px;margin:8px;border-radius:10px;border:1px solid #ccc;">
+<input id="gotMarks" type="number" placeholder="Kitne Number Aaye, jaise 400" style="width:90%;padding:12px;margin:8px;border-radius:10px;border:1px solid #ccc;">
+<br>
+<button onclick="calcPercent()" style="background:#6c5ce7;color:white;border:none;padding:12px 30px;border-radius:25px;font-size:16px;font-weight:bold;cursor:pointer;">Percentage Nikalo</button>
+<h3 id="percentResult" style="color:#6c5ce7;"></h3>
+</div>
+<script>
+function calcPercent(){
+let total = document.getElementById("totalMarks").value;
+let got = document.getElementById("gotMarks").value;
+if(total == "" || got == ""){
+document.getElementById("percentResult").innerHTML = "⚠️ Pehle dono number daalo bhai";
+return;
+}
+let percent = (got / total) * 100;
+document.getElementById("percentResult").innerHTML = "🎉 Tumhara Percentage: " + percent.toFixed(2) + "%";
+}
+</script>
 
 </body>
 </html>
