@@ -621,7 +621,59 @@ document.getElementById("emiResult").innerHTML = "🎉 Har Mahine Ki Kist: ₹" 
 }
 </script>
 
-<div class="footer">
+ <!-- DAY 4: PHOTO SIZE TOOL -->
+<div class="card">
+<h2>📸 Photo Size Tool</h2>
+<p>Photo chuno, size dekho aur chhota karke download karo.</p>
+<input type="file" id="photoInput" accept="image/*"><br><br>
+<img id="photoPreview" style="max-width:100%;border-radius:10px;display:none">
+<p id="photoInfo"></p>
+<label>Target Size (KB): <b id="targetLabel">100</b></label><br>
+<input type="range" id="targetSize" min="20" max="500" value="100" oninput="document.getElementById('targetLabel').innerText=this.value"><br><br>
+<button onclick="compressPhoto()">Compress & Download</button>
+<p id="photoResult"></p>
+</div>
+<script>
+let originalPhoto=null;
+let originalName="photo";
+document.getElementById("photoInput").addEventListener("change",function(e){
+let file=e.target.files[0]; if(!file) return;
+originalName=file.name.split(".")[0];
+let reader=new FileReader();
+reader.onload=function(ev){
+let img=new Image();
+img.onload=function(){
+originalPhoto=img;
+let p=document.getElementById("photoPreview");
+p.src=ev.target.result; p.style.display="block";
+document.getElementById("photoInfo").innerText="Original: "+Math.round(file.size/1024)+" KB | "+img.width+" x "+img.height+" px";
+};
+img.src=ev.target.result;
+};
+reader.readAsDataURL(file);
+});
+function compressPhoto(){
+if(!originalPhoto){document.getElementById("photoResult").innerText="Pehle photo chuno!";return;}
+let targetKB=parseInt(document.getElementById("targetSize").value);
+let canvas=document.createElement("canvas");
+let scale=Math.min(1,1200/originalPhoto.width);
+canvas.width=originalPhoto.width*scale;
+canvas.height=originalPhoto.height*scale;
+let ctx=canvas.getContext("2d");
+ctx.drawImage(originalPhoto,0,0,canvas.width,canvas.height);
+let quality=0.9; let dataUrl="";
+for(let i=0;i<10;i++){
+dataUrl=canvas.toDataURL("image/jpeg",quality);
+let sizeKB=Math.round((dataUrl.length*3/4)/1024);
+if(sizeKB<=targetKB || quality<=0.1) break;
+quality-=0.08;
+}
+let a=document.createElement("a");
+a.href=dataUrl; a.download=originalName+"-"+targetKB+"KB.jpg"; a.click();
+document.getElementById("photoResult").innerText="Download ho gaya! Lagbhag "+targetKB+" KB ke aas paas.";
+}
+</script>
+ <div class="footer">
   Made by Aniket Raj ❤️ | Day 15 Portfolio
 </div>
 </body>
