@@ -713,6 +713,30 @@ document.getElementById("charCount").innerText=text.length;
 document.getElementById("sentenceCount").innerText=sentences;
 }
 </script>
+ <!-- DAY 7: BILL SPLITTER -->
+<div class="card">
+<h2>🍕 Bill Splitter</h2>
+<p>Dosto me bill barabar baanto.</p>
+<label>Total Bill (₹):</label><br>
+<input type="number" id="billTotal" placeholder="Jaise 1000"><br><br>
+<label>Kitne Log:</label><br>
+<input type="number" id="billPeople" placeholder="Jaise 4"><br><br>
+<label>Tip % (agar dena ho):</label><br>
+<input type="number" id="billTip" placeholder="Jaise 10" value="0"><br><br>
+<button onclick="splitBill()">Hissa Nikalo</button>
+<p id="billResult"></p>
+</div>
+<script>
+function splitBill(){
+let total=parseFloat(document.getElementById("billTotal").value);
+let people=parseInt(document.getElementById("billPeople").value);
+let tip=parseFloat(document.getElementById("billTip").value)||0;
+if(!total || !people){document.getElementById("billResult").innerText="Bill aur log dono daalo!";return;}
+let totalWithTip=total+(total*tip/100);
+let perPerson=totalWithTip/people;
+document.getElementById("billResult").innerText="Total (Tip ke saath): ₹"+Math.round(totalWithTip)+" | Har ek ka hissa: ₹"+Math.round(perPerson);
+}
+</script>
   <div class="footer">
   Made by Aniket Raj ❤️ | Day 15 Portfolio
 </div>
