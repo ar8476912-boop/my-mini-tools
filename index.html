@@ -695,6 +695,24 @@ d.href=url; d.style.display="inline-block";
 document.getElementById("qrResult").innerText="QR ban gaya! Ise scan karke check karo.";
 }
 </script>
+ <!-- DAY 6: WORD COUNTER -->
+<div class="card">
+<h2>✍️ Word Counter</h2>
+<p>Yahan kuch bhi likho, words gin jayenge.</p>
+<textarea id="wordText" rows="5" style="width:100%;border-radius:10px;padding:10px" placeholder="Yahan apna essay / paragraph likho..." oninput="countWords()"></textarea><br><br>
+<p><b>Words:</b> <span id="wordCount">0</span> | <b>Characters:</b> <span id="charCount">0</span> | <b>Sentences:</b> <span id="sentenceCount">0</span></p>
+<button onclick="document.getElementById('wordText').value='';countWords()">Clear Karo</button>
+</div>
+<script>
+function countWords(){
+let text=document.getElementById("wordText").value;
+let words=text.trim()===""?0:text.trim().split(/\s+/).length;
+let sentences=text.trim()===""?0:text.split(/[.!?]+/).filter(s=>s.trim().length>0).length;
+document.getElementById("wordCount").innerText=words;
+document.getElementById("charCount").innerText=text.length;
+document.getElementById("sentenceCount").innerText=sentences;
+}
+</script>
   <div class="footer">
   Made by Aniket Raj ❤️ | Day 15 Portfolio
 </div>
