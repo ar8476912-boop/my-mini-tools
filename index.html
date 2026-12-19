@@ -737,6 +737,28 @@ let perPerson=totalWithTip/people;
 document.getElementById("billResult").innerText="Total (Tip ke saath): ₹"+Math.round(totalWithTip)+" | Har ek ka hissa: ₹"+Math.round(perPerson);
 }
 </script>
+ <!-- DAY 8: STOPWATCH -->
+<div class="card">
+<h2>⏱️ Stopwatch</h2>
+<p>Padhai ya race ke liye timer.</p>
+<h1 id="stopwatchDisplay" style="font-size:40px">00:00</h1>
+<button onclick="startStopwatch()">Start</button>
+<button onclick="stopStopwatch()">Stop</button>
+<button onclick="resetStopwatch()">Reset</button>
+</div>
+<script>
+let swSeconds=0; let swTimer=null;
+function updateStopwatch(){
+let m=Math.floor(swSeconds/60); let s=swSeconds%60;
+document.getElementById("stopwatchDisplay").innerText=(m<10?"0"+m:m)+":"+(s<10?"0"+s:s);
+}
+function startStopwatch(){
+if(swTimer) return;
+swTimer=setInterval(function(){swSeconds++;updateStopwatch();},1000);
+}
+function stopStopwatch(){clearInterval(swTimer);swTimer=null;}
+function resetStopwatch(){stopStopwatch();swSeconds=0;updateStopwatch();}
+</script>
   <div class="footer">
   Made by Aniket Raj ❤️ | Day 15 Portfolio
 </div>
